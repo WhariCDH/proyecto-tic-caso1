@@ -33,7 +33,7 @@ jobs:
 
       - name: Control basico de seguridad (patrones sensibles en codigo)
         run: |
-          if grep -rnE "(AKIA[0-9A-Z]{16}|BEGIN RSA PRIVATE KEY|api_key\s*=\s*['\"][^'\"]{10,}['\"])" . --exclude-dir=.git; then
+          if grep -rnE "(AKIA[0-9A-Z]{16}|BEGIN RSA PRIVATE KEY|api_key\s*=\s*['\"][^'\"]{10,}['\"])" . --exclude-dir=.git --exclude-dir=.github; then
             echo "Fallo de control de seguridad: posible secreto detectado"
             exit 1
           fi
