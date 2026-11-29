@@ -1,0 +1,10 @@
+{
+  "incidente_id": "INC-001",
+  "equipo_id": "RACK-01",
+  "ubicacion": "LAB-02",
+  "cola_atencion": "Soporte de infraestructura",
+  "estado_ficha": "COMPLETA",
+  "excepcion": null,
+  "accion": "CONTINUAR_CON_APROBACION",
+  "timestamp": "2026-11-29T03:40:49.891699+00:00"
+}

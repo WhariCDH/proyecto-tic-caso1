@@ -1,0 +1,12 @@
+[
+  {
+    "incidente_id": "INC-002",
+    "equipo_id": "RACK-99",
+    "ubicacion": "",
+    "cola_atencion": "",
+    "estado_ficha": "NO_ENCONTRADO",
+    "excepcion": "EQUIPO_NO_ENCONTRADO",
+    "accion": "DERIVAR_A_REVISION_MANUAL",
+    "timestamp": "2026-11-29T03:39:51.528513+00:00"
+  }
+]

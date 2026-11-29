@@ -1,0 +1,15 @@
+[
+  {
+    "incidente_id": "INC-001",
+    "equipo_id": "RACK-01",
+    "temperatura_c": 31.2,
+    "resumen": "Temperatura de 31.2 °C detectada en RACK-01 (> 30.0 °C). Derivar a Soporte de infraestructura.",
+    "cola_atencion": "Soporte de infraestructura",
+    "alerta": true,
+    "timestamp": "2026-11-29T03:20:51.344362+00:00",
+    "aprobacion_humana": true,
+    "operador": "Encargado LAB-02",
+    "estado_registro": "TICKET_REGISTRADO",
+    "registrado_en": "2026-11-29T03:22:03.778959+00:00"
+  }
+]

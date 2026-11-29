@@ -1,0 +1,11 @@
+FROM python:3.12-slim
+
+WORKDIR /app
+ENV PYTHONUNBUFFERED=1
+ENV PORT=8000
+ENV TEMP_UMBRAL_C=30.0
+
+COPY app.py .
+
+EXPOSE 8000
+CMD ["python", "app.py"]

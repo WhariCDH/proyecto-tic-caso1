@@ -1,0 +1,48 @@
+name: CI-CD Caso 1 Laboratorio TIC
+
+on:
+  push:
+    branches: [ "main", "master" ]
+  pull_request:
+    branches: [ "main", "master" ]
+  workflow_dispatch:
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout codigo
+        uses: actions/checkout@v4
+
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Ejecutar pruebas automaticas (>= 2 pruebas)
+        run: python -m unittest discover -s tests -p "test_*.py" -v
+
+      - name: Construir imagen Docker del tablero
+        run: docker build -t tic-caso1-dashboard:ci ./api-dashboard
+
+  security-check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout codigo
+        uses: actions/checkout@v4
+
+      - name: Control basico de seguridad (patrones sensibles en codigo)
+        run: |
+          if grep -rnE "(AKIA[0-9A-Z]{16}|BEGIN RSA PRIVATE KEY|api_key\s*=\s*['\"][^'\"]{10,}['\"])" . --exclude-dir=.git; then
+            echo "Fallo de control de seguridad: posible secreto detectado"
+            exit 1
+          fi
+          echo "Control de seguridad aprobado"
+
+  deploy-simulado:
+    runs-on: ubuntu-latest
+    needs: [build-and-test, security-check]
+    steps:
+      - name: Simular despliegue condicionado
+        run: |
+          echo "Controles aprobados. Despliegue simulado de tic-caso1-dashboard en entorno de pruebas (puerto 8000)."
